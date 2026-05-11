@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Reviews — DreamyTickets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div id="navbar"></div>
+<section class="container">
+  <div class="section-head"><div><span class="tag">⭐ 4.9 / 5 · 25K+ reviews</span><h2>Loved by movie lovers</h2><p>Real users, real bookings, real moments.</p></div></div>
+  <div class="reviews-grid" id="reviews"></div>
+</section>
+<div id="footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+injectShell('reviews');
+const stars = n => '★'.repeat(n) + '☆'.repeat(5-n);
+const initials = n => n.split(' ').map(s=>s[0]).slice(0,2).join('');
+$('#reviews').innerHTML = REVIEWS.map((r,i)=>`
+  <div class="review-card" style="animation-delay:${i*40}ms">
+    <div class="review-stars">${stars(r.r)}</div>
+    <p class="review-text">"${r.t}"</p>
+    <div class="review-user">
+      <div class="review-avatar">${initials(r.n)}</div>
+      <div><b>${r.n}</b><span>${r.c}</span></div>
+    </div>
+  </div>`).join('');
+</script>
+</body></html>

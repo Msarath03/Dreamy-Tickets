@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DreamyTickets — Premium Movie & IPL Booking</title>
+<meta name="description" content="Book movie tickets and IPL 2026 matches with a premium, cinematic booking experience."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div id="navbar"></div>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="tag">✨ Now booking · IPL 2026 + Latest Movies</span>
+      <h1>Book the moment.<br/><span>Live the magic.</span></h1>
+      <p>India's most cinematic ticket booking experience. Premium seats, IPL fixtures, instant QR confirmation — all in one place.</p>
+      <div class="hero-cta">
+        <a href="movies.html" class="btn btn-primary">🎬 Browse Movies</a>
+        <a href="ipl.html" class="btn btn-ghost">🏏 IPL 2026 Tickets</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>250K+</b><span>Bookings</span></div>
+        <div><b>4.9★</b><span>Rated</span></div>
+        <div><b>120+</b><span>Theaters</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card c1"><img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?w=500" alt=""/></div>
+      <div class="hero-card c2"><img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=600" alt=""/></div>
+      <div class="hero-card c3"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500" alt=""/></div>
+    </div>
+  </div>
+</header>
+
+<section class="container">
+  <div class="section-head">
+    <div><span class="tag">Trending</span><h2>Now Showing</h2><p>Curated premieres with the highest ratings this week</p></div>
+    <a href="movies.html" class="btn btn-ghost">View all →</a>
+  </div>
+  <div class="movie-grid" id="featured"></div>
+</section>
+
+<section class="container">
+  <div class="section-head"><div><span class="tag">Cricket Fever</span><h2>IPL 2026 Fixtures</h2><p>Don't miss the biggest matches of the season</p></div>
+    <a href="ipl.html" class="btn btn-ghost">All matches →</a></div>
+  <div id="featured-fixtures"></div>
+</section>
+
+<div id="footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+injectShell('home');
+$('#featured').innerHTML = MOVIES.slice(0,5).map(m=>`
+  <a href="booking.html?id=${m.id}" class="movie-card">
+    <div class="movie-poster">
+      <span class="rating-pill">★ ${m.rating}</span>
+      <span class="status-pill ${m.status==='available'?'status-available':'status-housefull'}">${m.status}</span>
+      <img src="${m.poster}" alt="${m.title}" loading="lazy"/>
+    </div>
+    <div class="movie-info">
+      <div class="genre">${m.category}</div>
+      <h3>${m.title}</h3>
+      <div class="meta"><b>Cast:</b> ${m.cast}</div>
+      <div class="meta" style="margin-top:4px"><b>📍</b> ${m.theater}</div>
+    </div>
+  </a>`).join('');
+
+$('#featured-fixtures').innerHTML = FIXTURES.slice(0,3).map(f=>{
+  const A=getTeam(f.a),B=getTeam(f.b);
+  return `<div class="fixture-card">
+    <div class="fix-team">${teamLogo(A)}<div><b>${A.name}</b><div style="font-size:11px;color:var(--muted)">${A.city}</div></div></div>
+    <div class="fix-vs"><span class="date">${f.date}</span>${f.time}<br/><span style="font-size:10px">${f.venue}</span></div>
+    <div class="fix-team">${teamLogo(B)}<div><b>${B.name}</b><div style="font-size:11px;color:var(--muted)">${B.city}</div></div></div>
+  </div>`;
+}).join('') + `<div style="text-align:center;margin-top:20px"><a href="ipl.html" class="btn btn-primary">Book IPL Tickets</a></div>`;
+</script>
+</body>
+</html>

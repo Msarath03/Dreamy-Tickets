@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>IPL 2026 — DreamyTickets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div id="navbar"></div>
+<section class="container">
+  <div class="section-head"><div><span class="tag">🏏 Live Booking</span><h2>IPL 2026 Season</h2><p>Pick a fixture, choose your stand, lock your seats</p></div></div>
+  <h3 style="font-family:Inter;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:16px">All 10 Teams</h3>
+  <div class="teams-grid" id="teams"></div>
+
+  <h3 style="font-family:Inter;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin:30px 0 16px">Upcoming Fixtures</h3>
+  <div id="fixtures"></div>
+
+  <div style="margin-top:48px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--border)">
+    <h3 style="font-family:Inter;font-size:18px;margin-bottom:14px">Stadium Pricing (per seat)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+      <div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">General Stand</div><div style="font-size:24px;font-weight:700;margin-top:6px;background:var(--grad-hero);-webkit-background-clip:text;color:transparent">₹600</div></div>
+      <div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Premium Pavilion</div><div style="font-size:24px;font-weight:700;margin-top:6px;background:var(--grad-hero);-webkit-background-clip:text;color:transparent">₹1500</div></div>
+      <div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">VIP Lounge</div><div style="font-size:24px;font-weight:700;margin-top:6px;background:var(--grad-hero);-webkit-background-clip:text;color:transparent">₹3500</div></div>
+    </div>
+  </div>
+</section>
+<div id="footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+injectShell('ipl');
+$('#teams').innerHTML = TEAMS.map(t=>`
+  <div class="team-card">
+    ${teamLogo(t)}
+    <h4>${t.name}</h4>
+    <div class="city">${t.city}</div>
+  </div>`).join('');
+
+$('#fixtures').innerHTML = FIXTURES.map((f,i)=>{
+  const A=getTeam(f.a),B=getTeam(f.b);
+  return `<div class="fixture-card">
+    <div class="fix-team">${teamLogo(A)}<div><b>${A.name}</b><div style="font-size:11px;color:var(--muted)">${A.city}</div></div></div>
+    <div class="fix-vs"><span class="date">${f.date}</span>${f.time}<br/><span style="font-size:10px">${f.venue}</span></div>
+    <div class="fix-team">${teamLogo(B)}<div><b>${B.name}</b><div style="font-size:11px;color:var(--muted)">${B.city}</div></div>
+      <a class="fix-book" href="booking.html?fixture=${i}" style="margin-left:12px">Book</a>
+    </div>
+  </div>`;
+}).join('');
+</script>
+</body></html>
